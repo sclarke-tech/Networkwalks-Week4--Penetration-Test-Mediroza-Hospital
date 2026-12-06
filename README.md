@@ -1,207 +1,183 @@
-# Networkwalks-Week4--Penetration-Test-Mediroza-Hospital
-Authorized black-box penetration testing and vulnerability assessment of Mediroza General Hospital — Networkwalks Week 4, Batch B084.
-# Penetration Testing Report
-## Mediroza General Hospital
+# Black-Box Penetration Testing – Mediroza General Hospital
 
-**Penetration Tester:** Steven Clarke  
-**Program:** Networkwalks Cybersecurity Internship  
-**Batch:** B084  
-**Assignment:** Week 4 – Penetration Testing Project  
-**Assessment Type:** Black-Box Penetration Testing  
-**Authorization:** Granted by Networkwalks  
-**Environment:** Simulated Educational Training
+## Project Overview
 
----
+This project was completed as part of the Networkwalks Cybersecurity Internship. The assessment focused on authorized black-box penetration testing and vulnerability assessment of Mediroza General Hospital's web infrastructure.
 
-## 01. Executive Summary
+The objective was to identify security vulnerabilities, demonstrate their impact, assess risks, collect technical evidence, and provide actionable remediation recommendations.
 
-The objective of this project was to conduct an authorized black-box penetration test of Mediroza General Hospital to identify security weaknesses, demonstrate their potential impact, and provide actionable remediation recommendations.
+## Project Information
 
-The assessment included website reconnaissance, retrieval of confidential patient laboratory reports, password recovery, file metadata analysis, and identification of sensitive database exposure.
+| Attribute | Details |
+|---|---|
+| Penetration Tester | Steven Clarke |
+| Program | Networkwalks Cybersecurity Internship |
+| Batch | B084 |
+| Assignment | Week 4 |
+| Assessment Type | Black-Box Penetration Testing |
+| Client | Mediroza General Hospital |
+| Testing Duration | 5 Days |
+| Original Submission | November 26, 2026 |
+| Project Status | Completed |
+| Overall Risk | 🔴 Critical |
 
-The assessment resulted in the following findings:
+## Scope and Rules of Engagement
 
-- Retrieval of three confidential patient PDF laboratory reports.
-- Successful password recovery for all three PDF documents.
-- Identification of an exposed SQL database backup.
-- Exposure of confidential employee salary and shareholder information.
-- Identification of inadequate protection of sensitive information.
+- Authorized web infrastructure testing.
+- Testing limited to the designated target domain.
+- No social engineering.
+- No denial-of-service attacks.
+- No out-of-scope testing.
+- Independent assessment and documentation.
 
-The overall proposed security risk was classified as **Critical**.
+## Tools and Technologies
 
-## 02. Scope and Methodology
+| Tool | Purpose |
+|---|---|
+| Kali Linux | Penetration testing environment |
+| Firefox ESR | Web application testing |
+| cURL | HTTP requests and reconnaissance |
+| Networkwalks Hash Calculator | Hash analysis |
+| Networkwalks Password Cracker | Password recovery |
+| Hashcat | Password recovery |
+| QPDF | PDF decryption |
+| ExifTool 13.25 | Metadata extraction and analysis |
+| ChatGPT | Data organization |
 
-### Scope
+## Penetration Testing Methodology
 
-The assessment was conducted within the authorized Networkwalks training environment. Testing was restricted to the assigned target domain.
+### Milestone 1 – Initial Access
 
-Social engineering, denial-of-service attacks, and testing outside the authorized scope were prohibited.
+- Conducted manual web application reconnaissance.
+- Examined robots.txt for application and legacy directories.
+- Identified username enumeration weaknesses.
+- Identified SQL error disclosure.
+- Demonstrated a reported SQL injection authentication bypass.
+- Accessed the patient portal containing three password-protected documents.
 
-### Tools and Technologies
+### Milestone 2 – Crack the Encryption
 
-- Kali Linux
-- Oracle VirtualBox
-- Burp Suite
-- Hashcat 8.0.0
-- Networkwalks Password Cracker
-- ExifTool
-- SHA-256 checksum utilities
-- Web browser
-- Linux terminal
+- Analyzed three password-protected PDF documents.
+- Used Networkwalks Hash Calculator and Password Cracker for the first two documents.
+- Used Hashcat in Kali Linux for the third document.
+- Successfully opened all three patient reports.
+- Removed PDF password protection using QPDF.
+- Documented the results through screenshot evidence.
 
-### Methodology
+### Milestone 3 – Deep Reconnaissance
 
-The assessment followed a structured approach consisting of reconnaissance, application security assessment, sensitive file retrieval, password recovery, metadata analysis, integrity verification, and vulnerability reporting.
+- Extracted metadata from all three PDF documents using ExifTool.
+- Identified Mediroza CMS 1.4.2 and the Lab Reporting Module.
+- Discovered an internal administrative comment within document metadata.
+- Identified an exposed database backup directory.
+- Examined readable SQL backup contents.
+- Analyzed 30 hospital employee records.
+- Analyzed 10 hospital shareholder records.
+- Organized the extracted information into structured tables.
 
-### Limitations
+## Vulnerability Findings
 
-The initially installed version of Hashcat, version 6.2.6, presented difficulties identifying the PDF hash format. Hashcat was upgraded to version 8.0.0, which successfully identified the required hash mode and supported password recovery.
-
-## 03. Findings and Proof of Exploitation
-
-### 3.1 – Milestone 1: Initial Access and Data Retrieval
-
-The first milestone focused on identifying weaknesses within the target web application and retrieving confidential patient laboratory reports.
-
-**Results:**
-
-- Conducted website reconnaissance.
-- Identified application entry points.
-- Examined authentication mechanisms.
-- Retrieved three password-protected patient PDF laboratory reports.
-
-### 3.2 – Milestone 2: Password Recovery
-
-The second milestone focused on analyzing the protection mechanisms of the retrieved PDF documents and recovering their passwords.
-
-**Results:**
-
-- Analyzed PDF password protection.
-- Identified appropriate password recovery techniques.
-- Upgraded Hashcat from version 6.2.6 to version 8.0.0.
-- Successfully recovered the passwords for all three PDF documents.
-- Verified successful access to the protected documents.
-
-### 3.3 – Milestone 3: Confidential SQL Database Exposure
-
-**Finding ID:** F-03  
-**Vulnerability:** Sensitive Data Exposure – Unprotected SQL Database Backup  
-**Risk Rating:** Critical (Proposed)  
-**Affected File:** mediroza_db_backup_2019.sql  
-**Database:** mediroza_hr
-
-During the authorized penetration testing assessment, I identified an exposed SQL database backup containing confidential employee and shareholder information.
-
-The backup contained sensitive information stored in plaintext SQL statements, allowing its contents to be examined without additional database authentication or decryption after retrieval.
-
-Analysis of the database backup identified the following:
-
-- 30 employee records containing confidential employment and salary information.
-- 10 shareholder records containing ownership and shareholding information.
-- Shareholdings representing 1,000,000 shares.
-- Ordinary and preferential share classifications.
-- Sensitive database information stored in plaintext.
-
-The exposure demonstrated the potential consequences of inadequate protection of database backup files.
-
-In a real-world environment, this vulnerability could result in unauthorized disclosure of confidential information, identity theft, financial fraud, regulatory compliance violations, and reputational damage.
-
-### 3.4 – Supporting Technical Analysis
-
-ExifTool was used to examine the metadata and encryption properties of the three retrieved PDF documents.
-
-The analysis identified:
-
-- PDF version 1.4.
-- Standard V2.3 encryption.
-- 128-bit encryption.
-- Password-protected documents.
-
-SHA-256 checksums were generated for all three PDF files. Subsequent verification confirmed that all three files matched their newly established checksum baseline.
-
-### 3.5 – Supporting Evidence
-
-Screenshot evidence is maintained separately within the Screenshots directory of this repository.
-
-The evidence documents the testing process, password recovery results, metadata analysis, integrity verification, and SQL database exposure.
-
-## 04. Risk Rating
-
-| Finding ID | Vulnerability | Proposed Severity |
+| ID | Vulnerability | Severity |
 |---|---|---|
-| F-01 | Exposure of confidential patient documents | High |
-| F-02 | Recoverable PDF passwords | High |
-| F-03 | Exposure of confidential SQL database backup | Critical |
+| V-001 | Username enumeration | 🟡 Medium |
+| V-002 | SQL injection authentication bypass | 🔴 Critical |
+| V-003 | Patient PDFs accessible following bypass | 🟠 High |
+| V-004 | Recoverable PDF passwords | 🟠 High |
+| V-005 | Sensitive PDF metadata | 🟡 Medium |
+| V-006 | Exposed backup directory listing | 🔴 Critical |
+| V-007 | Readable confidential SQL backup | 🔴 Critical |
 
-### Risk Rating Justification
+## Risk Assessment Summary
 
-**F-01 – High:** Exposure of confidential patient documents creates significant confidentiality and privacy risks.
+| Severity | Findings | Percentage |
+|---|---:|---:|
+| 🔴 Critical | 3 | 42.86% |
+| 🟠 High | 2 | 28.57% |
+| 🟡 Medium | 2 | 28.57% |
+| 🟢 Low | 0 | 0.00% |
+| **Total** | **7** | **100%** |
 
-**F-02 – High:** Successful password recovery demonstrated that the document protection was insufficient to prevent access using the tested recovery methods.
+**Overall Risk Rating: 🔴 CRITICAL**
 
-**F-03 – Critical:** Exposure of plaintext employee and shareholder information represents a significant confidentiality risk. The proposed rating reflects the sensitivity of the information and should be evaluated alongside the access controls protecting the backup location.
+Severity classifications are qualitative and based on the likelihood and confidentiality impact demonstrated during the assessment rather than calculated CVSS scores.
 
-No modification of database records or disruption of system availability was demonstrated.
+## Database Security Assessment
 
-## 05. Recommendations and Remediation
+The exposed SQL database backup contained confidential employee and shareholder information.
 
-### Application Security
+### Employee Records
 
-- Strengthen authentication and authorization controls.
-- Implement server-side access control validation.
-- Restrict access to confidential patient documents.
-- Conduct regular application security assessments.
+- 30 employee records
+- Employee names
+- Job titles
+- Monthly salaries
+- Email addresses
+- Telephone numbers
 
-### Document Security
+### Shareholder Records
 
-- Implement modern encryption standards.
-- Enforce strong and unique passwords.
-- Establish secure document storage and distribution procedures.
-- Restrict access to authorized personnel.
+- 10 shareholder records
+- Shareholder names
+- Ownership percentages
+- Number of shares held
+- Share classifications
+- Total of 1,000,000 shares
+- 100% ownership accounted for
 
-### Database Backup Security
+## Remediation Recommendations
 
-- Store database backups outside publicly accessible web directories.
-- Encrypt confidential database backups using AES-256.
-- Implement access controls based on the principle of least privilege.
-- Monitor and log access to sensitive backup files.
-- Establish secure backup retention and disposal policies.
-- Conduct periodic assessments to identify unintended data exposure.
-
-### Conclusion
-
-This project provided practical experience in penetration testing, vulnerability assessment, password recovery, digital file analysis, sensitive data exposure identification, and professional security reporting.
-
-The findings demonstrate the importance of effective access controls, strong encryption, secure backup management, and continuous security monitoring.
-
----
+| Finding | Severity | Recommended Remediation |
+|---|---|---|
+| V-001 | 🟡 Medium | Implement uniform authentication failure messages and monitor repeated login attempts. |
+| V-002 | 🔴 Critical | Implement parameterized SQL queries, least-privilege database accounts, and generic error handling. |
+| V-003 | 🟠 High | Enforce server-side authorization and store protected documents outside the web root. |
+| V-004 | 🟠 High | Implement strong, unique document passwords and secure document delivery. |
+| V-005 | 🟡 Medium | Remove unnecessary metadata and verify sanitized documents before distribution. |
+| V-006 | 🔴 Critical | Disable directory listing and remove backups from web-accessible storage. |
+| V-007 | 🔴 Critical | Restrict database backup access, encrypt backups, and review access logs. |
 
 ## Skills Demonstrated
 
-- Black-Box Penetration Testing
-- Web Application Security
-- Vulnerability Assessment
-- Password Recovery
-- Hash Identification
-- Metadata Analysis
-- File Integrity Verification
-- SQL Database Analysis
-- Risk Assessment
-- Security Reporting
-- Remediation Planning
+- Black-box penetration testing
+- Ethical hacking
+- Web application reconnaissance
+- Authentication security testing
+- SQL injection assessment
+- Vulnerability identification
+- Password recovery
+- PDF decryption
+- Metadata extraction
+- Database security analysis
+- Linux command-line operations
+- Digital evidence collection
+- Risk assessment
+- Remediation planning
+- Professional technical report writing
 
----
+## Project Deliverables
 
-## Disclaimer
+- [Completed Penetration Testing Report](Networkwalks_Week4_Pentest_Project.pdf)
+- [Screenshot Evidence](Screenshots/)
 
-This project was conducted exclusively for educational purposes within an authorized Networkwalks cybersecurity training environment.
+The full report contains 15 pages and 16 evidence figures documenting the assessment methodology, findings, database analysis, risk classifications, and remediation recommendations.
 
-All patient, employee, salary, and shareholder information associated with this assignment is simulated training data.
 
-Testing was performed within the authorized scope. The techniques demonstrated in this project must not be applied to systems without explicit authorization.
+## Conclusion
 
----
+The assessment identified significant security weaknesses affecting the confidentiality of patient, employee, and shareholder information.
 
-**Steven Clarke**  
-Networkwalks Cybersecurity Internship  
-Batch B084 | Week 4
+The overall risk was classified as 🔴 **Critical** due to the reported authentication bypass and exposure of the readable database backup.
+
+Immediate remediation and a follow-up security assessment are recommended to verify that the identified vulnerabilities have been resolved.
+
+## Ethical Disclaimer
+
+This penetration testing project was conducted as part of the authorized Networkwalks Cybersecurity Internship for educational and professional development purposes.
+
+## Author
+
+**Steven Clarke**
+
+Cybersecurity | IT Support | Ethical Hacking | Penetration Testing | Vulnerability Assessment
+
+[GitHub Profile](https://github.com/sclarke-tech)
